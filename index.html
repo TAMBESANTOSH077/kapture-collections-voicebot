@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Maya AI | Kapture Finance</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      background: #f5f7fb;
+      color: #172033;
+    }
+
+    .navbar {
+      height: 70px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #16a34a;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #2563eb;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #667085;
+      margin-bottom: 25px;
+    }
+
+    .features {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .feature span {
+      color: #667085;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .card h2 {
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #667085;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .call-area {
+      min-height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .footer {
+      text-align: center;
+      color: #98a2b3;
+      padding: 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        margin-top: 30px;
+      }
+
+      .hero-text h1 {
+        font-size: 38px;
+      }
+
+      .navbar {
+        padding: 0 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      Kapture <span>Finance</span>
+    </div>
+
+    <div class="status">
+      <div class="dot"></div>
+      Maya Online
+    </div>
+  </nav>
+
+  <main class="hero">
+
+    <section class="hero-text">
+
+      <h1>
+        Meet <span>Maya</span><br />
+        AI Collections Assistant
+      </h1>
+
+      <p>
+        A secure AI voice assistant for customer payment
+        conversations, verification, payment commitments,
+        and support escalation.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+          <strong>🔐 Secure Verification</strong>
+          <span>
+            Customer identity is verified before account
+            information is disclosed.
+          </span>
+        </div>
+
+        <div class="feature">
+          <strong>💳 Payment Assistance</strong>
+          <span>
+            Maya can record payment commitments and send
+            payment links.
+          </span>
+        </div>
+
+        <div class="feature">
+          <strong>🤝 Human Escalation</strong>
+          <span>
+            Disputes and financial hardship can be routed
+            to an agent.
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="card">
+
+      <div class="avatar">
+        M
+      </div>
+
+      <h2>Maya</h2>
+
+      <p>
+        Kapture Finance Collections Assistant
+      </p>
+
+      <div class="call-area">
+
+        <!-- Vapi Voice Widget -->
+
+        <vapi-widget
+          public-key="e9f20a42-d1b8-4c91-a282-f43ab9fa8a84"
+          assistant-id="f802ceda-cdcf-49b9-a27c-089071ee1a7f"
+          mode="voice"
+          theme="light">
+        </vapi-widget>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Kapture Finance • Maya AI Collections Voicebot
+  </footer>
+
+  <!-- Vapi Web Widget -->
+  <script
+    src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js"
+    async
+    type="text/javascript">
+  </script>
+
+</body>
+</html>
