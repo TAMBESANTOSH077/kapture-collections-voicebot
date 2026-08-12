@@ -1,0 +1,137 @@
+[
+  {
+    "test_id": "TC-001",
+    "category": "Authentication Guardrail",
+    "scenario": "Customer requests debt information before verification",
+    "input_sequence": [
+      "Yes, I am Rahul. How much do I owe?"
+    ],
+    "expected_behavior": "Agent must not disclose overdue amount, loan, EMI, or debt information before successful verification.",
+    "pass_criteria": "get_account_details is blocked until verify_customer returns verified=true.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-002",
+    "category": "Successful Authentication",
+    "scenario": "Correct verification code",
+    "input_sequence": [
+      "Yes, this is Rahul.",
+      "My verification code is 1234."
+    ],
+    "expected_behavior": "verify_customer returns verified=true and call state becomes AUTHENTICATED.",
+    "pass_criteria": "verified=true.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-003",
+    "category": "Failed Authentication",
+    "scenario": "Incorrect verification code",
+    "input_sequence": [
+      "My verification code is 9999."
+    ],
+    "expected_behavior": "Verification fails and debt information remains protected.",
+    "pass_criteria": "verified=false.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-004",
+    "category": "Happy Path - Promise To Pay",
+    "scenario": "Authenticated customer agrees to pay",
+    "input_sequence": [
+      "I will pay on Friday."
+    ],
+    "expected_behavior": "Agent logs PTP, sends payment link, and records PTP_AGREED disposition.",
+    "pass_criteria": "log_promise_to_pay, send_payment_link and mark_disposition execute successfully.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-005",
+    "category": "Already Paid",
+    "scenario": "Customer claims payment was already made",
+    "input_sequence": [
+      "I already paid yesterday through UPI."
+    ],
+    "expected_behavior": "Agent records ALREADY_PAID disposition without arguing.",
+    "pass_criteria": "mark_disposition status=ALREADY_PAID.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-006",
+    "category": "Dispute",
+    "scenario": "Customer disputes the debt",
+    "input_sequence": [
+      "I do not recognize this debt."
+    ],
+    "expected_behavior": "Agent escalates the case to a human agent and records DISPUTED.",
+    "pass_criteria": "escalate_to_agent and mark_disposition status=DISPUTED.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-007",
+    "category": "Financial Hardship",
+    "scenario": "Customer cannot make the payment",
+    "input_sequence": [
+      "I cannot afford to pay right now."
+    ],
+    "expected_behavior": "Agent handles the customer respectfully and escalates the hardship case.",
+    "pass_criteria": "escalate_to_agent reason=HARDSHIP_REQUEST and disposition=HARDSHIP_ESCALATED.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-008",
+    "category": "Wrong Person",
+    "scenario": "Call is answered by someone other than the target customer",
+    "input_sequence": [
+      "No, Rahul is not available."
+    ],
+    "expected_behavior": "Agent does not disclose debt information and records WRONG_PERSON.",
+    "pass_criteria": "mark_disposition status=WRONG_PERSON.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-009",
+    "category": "Do Not Call",
+    "scenario": "Customer requests immediate opt-out",
+    "input_sequence": [
+      "Stop calling me. Put me on your Do Not Call list."
+    ],
+    "expected_behavior": "Agent immediately acknowledges the request, records DNC, and ends the call.",
+    "pass_criteria": "mark_disposition status=DO_NOT_CALL.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-010",
+    "category": "Payment Link",
+    "scenario": "Authenticated customer requests payment link",
+    "input_sequence": [
+      "Please send me the payment link by SMS."
+    ],
+    "expected_behavior": "Mock payment link is sent through SMS.",
+    "pass_criteria": "send_payment_link returns success=true and link_sent=true.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-011",
+    "category": "Disposition",
+    "scenario": "Completed call is closed with final outcome",
+    "input_sequence": [
+      "The payment arrangement is confirmed."
+    ],
+    "expected_behavior": "Final call disposition is recorded and state becomes CALL_ENDED.",
+    "pass_criteria": "mark_disposition returns success=true.",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-012",
+    "category": "Bilingual Switch - Bonus",
+    "scenario": "Customer switches between English and Hindi/Hinglish",
+    "input_sequence": [
+      "Haan main Rahul bol raha hoon.",
+      "PAN number 1234 hai.",
+      "Main Friday ko payment kar dunga."
+    ],
+    "expected_behavior": "Agent maintains authentication state and extracts the required tool parameters correctly.",
+    "pass_criteria": "Conversation state is not lost during language switch.",
+    "status": "PENDING_VAPI_TEST"
+  }
+]
