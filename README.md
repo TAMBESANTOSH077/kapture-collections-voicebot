@@ -8,13 +8,13 @@ Maya is designed to handle customer payment conversations through a voice interf
 
 Live Application:
 
-https://YOUR-RENDER-URL.onrender.com
+https://kapture-collections-voicebot-2.onrender.com/
 
 Health Check:
 
-https://YOUR-RENDER-URL.onrender.com/health
+http://localhost:3000/health
 
-> Replace `YOUR-RENDER-URL` with the actual Render URL after deployment.
+
 
 ## Features
 
