@@ -14,8 +14,6 @@ Health Check:
 
 http://localhost:3000/health
 
-
-
 ## Features
 
 - AI voice-based customer interaction
